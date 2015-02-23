@@ -42,3 +42,39 @@ The most common options one would want to change are
     !   x=1 "normal" regression, x=2 GP regression, x=3 GP without planets
     !   y = number of planets in the model
     !   z=1 don't include jitter term, z=2 include jitter term
+
+
+The user can change the directory where output files are saved (usually, keep the `chains/` prefix and just change the root for the filenames)
+
+    nest_root='chains/nest-'
+
+
+Set the maximum number of iterations for MN
+
+    nest_maxIter=10000
+    
+And get live feedback on the sampling (current value of the evidence, etc) and the MAP parameters
+
+    nest_fb=.true.
+    nest_MAPfb=.true.
+
+
+## Automatic model selection run
+
+As of now, OPEN can run an _automatic_ model selection run, by comparing the evidence values of models with up to 3 planets. There is an intricate process going on in the background to ensure that the evidence calculation for each model can be restarted at any point. So, if one finds that MN converged for a constant model but not for a 2-planet model (because `maxIter` is too small), it is possible to run `nest -r` and restart the calculation, while not affecting the previous results.
+
+## Priors
+
+MN requires priors to be set for every model parameter. The mathematical form for the priors is set in the file _OPEN/multinest/nestwrap.F90_:subroutine **getLogLike** and the limits/parameters are set in _OPEN/multinest/main.F90_. The following table show the default settings
+
+
+
+Parameter | Prior | limits
+--- | --- | ---
+period(s) | Jeffreys | 0.2 - timespan
+eccentricity | Beta | 0 - 1 (a=0.867, b=3.03)
+long. periastron | Uniform | 0 - 2pi
+time of periastron | Uniform | min(t) - min(t)+Pmax
+semi-amplitude | Uniform | 1 - range(RV)
+systematic velocity | Uniform | -2129 - 2129
+jitter | mod. Jeffreys | 0 - 2129 (knee=1)

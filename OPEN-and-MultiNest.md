@@ -31,4 +31,14 @@ From the user's point of view, basic use should be acomplished from within OPEN,
 
 
 
+### Editing the namelist file
 
+OPEN uses the file _OPEN/multinest/namelist1_ to set input options for MN. This is the file which is automatically edited every time the `nest` command runs. With the `-u` option, however, the user can run MN by setting the namelist options directly. 
+
+The most common options one would want to change are
+
+    nest_context = 000
+    ! nest_context has three numbers: xyz
+    !   x=1 "normal" regression, x=2 GP regression, x=3 GP without planets
+    !   y = number of planets in the model
+    !   z=1 don't include jitter term, z=2 include jitter term
